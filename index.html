@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Наступающим Новым годом!</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+
+  body {
+    background: radial-gradient(ellipse at top, #1b2a4a 0%, #0b1226 60%, #05080f 100%) fixed;
+    color: #f5f1e8;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+  }
+
+  section {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 22px;
+  }
+
+  .wrap { max-width: 560px; width: 100%; }
+
+  h1 {
+    font-size: clamp(2.2rem, 10vw, 3.8rem);
+    line-height: 1.15;
+    color: #ffe9a8;
+    text-shadow: 0 0 22px rgba(255, 220, 130, 0.5);
+    margin-bottom: 22px;
+    animation: rise 1.6s ease both;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 7vw, 2.3rem);
+    color: #ffe9a8;
+    margin-bottom: 22px;
+    text-shadow: 0 0 16px rgba(255, 220, 130, 0.35);
+  }
+
+  p {
+    font-size: clamp(1.08rem, 4.6vw, 1.3rem);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .lead {
+    font-size: clamp(1.15rem, 5vw, 1.45rem);
+    color: #dfe9ff;
+    animation: rise 1.6s ease 0.5s both;
+  }
+
+  .hint {
+    margin-top: 34px;
+    font-size: 0.95rem;
+    color: #9fb3d9;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+
+  .panel {
+    padding: 30px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .heart {
+    font-size: 2.2rem;
+    color: #ff8fa8;
+    margin-bottom: 14px;
+    animation: beat 2s ease-in-out infinite;
+  }
+
+  .year {
+    font-size: clamp(4rem, 22vw, 8rem);
+    font-weight: bold;
+    color: #ffe9a8;
+    text-shadow: 0 0 30px rgba(255, 220, 130, 0.55);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .sign {
+    margin-top: 10px;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: #bcd4ff;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(8px); }
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+
+  .snow {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .snow i {
+    position: absolute;
+    top: -10px;
+    width: var(--s);
+    height: var(--s);
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall var(--d) linear var(--delay) infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translate(0, -10px); }
+    50%  { transform: translate(var(--x), 55vh); }
+    100% { transform: translate(0, 110vh); }
+  }
+
+  .snow i:nth-child(1)  { left: 5%;  --s: 4px; --d: 11s; --delay: 0s;  --x: 20px; }
+  .snow i:nth-child(2)  { left: 12%; --s: 6px; --d: 14s; --delay: 2s;  --x: -25px; }
+  .snow i:nth-child(3)  { left: 20%; --s: 3px; --d: 10s; --delay: 5s;  --x: 15px; }
+  .snow i:nth-child(4)  { left: 28%; --s: 5px; --d: 13s; --delay: 1s;  --x: -20px; }
+  .snow i:nth-child(5)  { left: 35%; --s: 4px; --d: 12s; --delay: 7s;  --x: 25px; }
+  .snow i:nth-child(6)  { left: 43%; --s: 7px; --d: 16s; --delay: 3s;  --x: -30px; }
+  .snow i:nth-child(7)  { left: 50%; --s: 3px; --d: 9s;  --delay: 6s;  --x: 18px; }
+  .snow i:nth-child(8)  { left: 57%; --s: 5px; --d: 13s; --delay: 0s;  --x: -15px; }
+  .snow i:nth-child(9)  { left: 64%; --s: 4px; --d: 11s; --delay: 4s;  --x: 22px; }
+  .snow i:nth-child(10) { left: 71%; --s: 6px; --d: 15s; --delay: 8s;  --x: -28px; }
+  .snow i:nth-child(11) { left: 78%; --s: 3px; --d: 10s; --delay: 2s;  --x: 16px; }
+  .snow i:nth-child(12) { left: 85%; --s: 5px; --d: 12s; --delay: 5s;  --x: -22px; }
+  .snow i:nth-child(13) { left: 91%; --s: 4px; --d: 14s; --delay: 1s;  --x: 20px; }
+  .snow i:nth-child(14) { left: 96%; --s: 6px; --d: 17s; --delay: 9s;  --x: -18px; }
+  .snow i:nth-child(15) { left: 8%;  --s: 5px; --d: 15s; --delay: 10s; --x: 24px; }
+  .snow i:nth-child(16) { left: 39%; --s: 3px; --d: 12s; --delay: 11s; --x: -16px; }
+  .snow i:nth-child(17) { left: 60%; --s: 6px; --d: 18s; --delay: 6s;  --x: 26px; }
+  .snow i:nth-child(18) { left: 89%; --s: 4px; --d: 11s; --delay: 12s; --x: -20px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snow i, h1, .lead, .hint, .heart { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <section id="start">
+    <div class="wrap">
+      <h1>С Наступающим Новым годом!</h1>
+      <p class="lead">Дарина, это маленький сайт только для тебя. Пролистай вниз, там самое главное.</p>
+      <div class="hint">листай вниз ↓</div>
+    </div>
+  </section>
+
+  <section id="love">
+    <div class="wrap panel">
+      <div class="heart">♥</div>
+      <h2>Что я хочу тебе сказать</h2>
+      <p>Я тебя люблю. Очень сильно, больше, чем получается сказать словами.</p>
+      <p>И я безумно по тебе скучаю. Каждый день без тебя кажется длиннее, чем должен быть.</p>
+      <p>Спасибо, что ты есть. С тобой даже обычные дни становятся тёплыми и особенными.</p>
+    </div>
+  </section>
+
+  <section id="wish">
+    <div class="wrap panel">
+      <h2>Мои пожелания</h2>
+      <p>Пусть наступающий год принесёт тебе тепло, радость и много добрых встреч.</p>
+      <p>Пусть исполнятся все твои желания, а рядом всегда будут те, кто тебя любит.</p>
+      <p>И пусть у нас с тобой будет ещё больше счастливых моментов.</p>
+    </div>
+  </section>
+
+  <section id="finish">
+    <div class="wrap">
+      <div class="year">2027</div>
+      <p class="lead">В 2027 год я забираю тебя с собой!</p>
+      <div class="heart">♥</div>
+      <div class="sign">Твой Димка</div>
+    </div>
+  </section>
+</body>
+</html>
